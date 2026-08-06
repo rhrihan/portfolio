@@ -446,12 +446,10 @@ const EXPLORE_VIDEOS = {
   vsl: {
     title: 'VSL',
     items: [
-      { id: 'a9GqSAlMHuo', type: 'landscape' },
       { id: 'BuaSvWCI7VQ', type: 'landscape' },
       { id: 'bxNloLl1nas', type: 'shorts' },
       { id: 'kgCWDKLHQeE', type: 'landscape' },
       { id: '_sLVw_HTiJ4', type: 'shorts' },
-      { id: 'TuBfb7GVgXw', type: 'shorts' },
       { id: 'KE_YWit1U0w', type: 'shorts' },
       { id: 'tZgLOnsSB2o', type: 'shorts' },
       { id: 'a92lbcRhzdo', type: 'landscape' },
