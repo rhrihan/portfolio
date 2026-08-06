@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Rakibul Hasan Rihan - Video Editor & Motion Designer. Crafting premium SaaS explainers, VSLs, product reels, and brand motion design with intentional craft.">
+  <title>Rakibul Hasan Rihan | Motion Designer & Video Editor</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+
+  <!-- Google Fonts (Inter, Outfit, JetBrains Mono, Fraunces & Sora) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,500;1,600&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500&family=Sora:wght@600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+</head>
+
+<body>
+
+  <!-- Ambient Glowing Background Canvas -->
+  <div class="bg-ambient">
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+  </div>
+
+  <!-- SVG ClipPath definition for Gemini Sparkle Shape -->
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;">
+    <defs>
+      <clipPath id="geminiSparkleClip" clipPathUnits="objectBoundingBox">
+        <path d="M 0.5 0 Q 0.5 0.5 0 0.5 Q 0.5 0.5 0.5 1 Q 0.5 0.5 0.5 0 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- 3D Floating Parallax Ambient Shapes -->
+  <div class="ambient-shapes" aria-hidden="true">
+    <!-- Layer 1: Closest — large glowing sphere (moves up fast on scroll) -->
+    <div class="fshape fshape-sphere-lg" data-depth="0.55"></div>
+
+    <!-- Layer 2: Close — small bright orb -->
+    <div class="fshape fshape-orb-sm" data-depth="0.35"></div>
+
+    <!-- Layer 3: Mid — rounded rectangle pill -->
+    <div class="fshape fshape-pill" data-depth="0.18"></div>
+
+    <!-- Layer 4: Far — diamond rotated square -->
+    <div class="fshape fshape-diamond" data-depth="0.06"></div>
+
+    <!-- Layer 5: Farthest — Gemini sparkle shape -->
+    <div class="fshape fshape-gemini" data-depth="0.12" data-depth-x="0.22"></div>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="nav-brand" id="navBrandLink">
+        <span class="brand-dot"></span>
+        <span id="navBrandText"></span><span class="typewriter-cursor">_</span>
+      </a>
+
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="#hero" class="nav-link">Home</a></li>
+          <li><a href="#pinWrap" class="nav-link">Why Me</a></li>
+          <li><a href="#work" class="nav-link">Work</a></li>
+          <li><a href="#worked-with" class="nav-link">Clients</a></li>
+          <li><a href="#growth" class="nav-link">Growth</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="nav-btn-book">
+          <span class="btn-book-dot"></span>
+          Book a project
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+
+        <!-- Left Side: Headline, Description & Buttons -->
+        <div class="hero-text-content">
+
+          <div class="hero-headline-wrap reveal-words delay-1">
+            <h1 class="hero-title">
+              <span class="title-line">Making the</span>
+              <span class="title-line">difference with</span>
+              <span class="title-line title-video-line">
+                <span class="title-word">intentional</span>
+                <span class="inline-motion-selection">
+                  <video id="heroMotionVideo" class="inline-motion-video" autoplay loop muted playsinline>
+                    <source src="assets/images/hero_motion.mp4" type="video/mp4">
+                    Your browser does not support HTML5 video.
+                  </video>
+                </span>
+              </span>
+            </h1>
+          </div>
+
+          <!-- Draft Exact Subtitle Paragraph -->
+          <p class="hero-body-text reveal-words delay-2">
+            The novelty of automated video is fading, leaving behind a sea of generic, "good enough" content. When
+            anyone can generate a generic visual, intentional craft and human taste become your only real
+            differentiators. From SaaS explainers to VSLs, I help ensure your brand locks distinct, premium, and
+            impossible to replicate.
+          </p>
+
+          <!-- Buttons Group -->
+          <div class="hero-cta-group reveal-blur delay-3">
+            <a href="#contact" class="btn-pill btn-left-project">
+              <span>Got a project?</span>
+              <img src="assets/images/cloud_thought.png" alt="Thought Icon" class="btn-icon">
+            </a>
+
+            <a href="#work" class="btn-pill btn-right-work">
+              <span>Watch my work</span>
+              <img src="assets/images/play_icon.png" alt="Play Icon" class="btn-icon">
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Right Side: Interactive Creative ID Card -->
+        <div class="hero-id-container reveal-blur delay-2">
+          <div class="creative-id-wrapper" id="creativeIdCard" title="Rakibul Hasan Rihan Creative ID">
+            <img src="assets/images/creative_id.png" alt="Rakibul Hasan Rihan - Creative ID Card"
+              class="creative-id-img">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ PINNED SCROLL PANELS — COMPONENT START ============ -->
+    <section class="pin-wrap" id="pinWrap">
+      <div class="pin-stage" id="pinStage">
+        <div class="pin-inner">
+
+          <!-- Panel 1: The Problem (Split-Complementary) -->
+          <div class="pin-panel pin-panel--1" data-pidx="0">
+            <div class="pin-glow"></div>
+            <div class="pin-content">
+              <p class="pin-eyebrow">The cost of looking generic</p>
+              <h2 class="pin-headline">A worse product with better video is closing your leads.</h2>
+              <div class="pin-pills">
+                <span class="pin-pill">Ghosted after the demo</span>
+                <span class="pin-pill">Likes, not leads</span>
+                <span class="pin-pill">Expensive video, zero results</span>
+                <span class="pin-pill">Leads who don't know you</span>
+                <span class="pin-pill">Prospects clicking away</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: The Real Reason (Analogous Dark) -->
+          <div class="pin-panel pin-panel--2" data-pidx="1">
+            <div class="pin-glow"></div>
+            <div class="pin-content">
+              <p class="pin-eyebrow">The Real Reason</p>
+              <h2 class="pin-headline">You don't lose the sale at checkout. You lose it in the first three seconds of
+                the video.</h2>
+              <p class="pin-support">Branding is not a logo. It's every association sitting in your viewer's head before
+                they consider you.</p>
+            </div>
+          </div>
+
+          <!-- Panel 3: The Solution (Complementary Resolution) -->
+          <div class="pin-panel pin-panel--3" data-pidx="2">
+            <div class="pin-glow"></div>
+            <div class="pin-content">
+              <p class="pin-eyebrow">With Premium Visuals</p>
+              <h2 class="pin-headline">You stop convincing, they start assuming.</h2>
+              <p class="pin-accent-italic">Because your video did the selling first.</p>
+            </div>
+          </div>
+
+          <!-- Progress Rail -->
+          <nav class="pin-rail" aria-label="Panel progress">
+            <button class="pin-dot" data-pidx="0" aria-label="Go to panel 1"></button>
+            <button class="pin-dot" data-pidx="1" aria-label="Go to panel 2"></button>
+            <button class="pin-dot" data-pidx="2" aria-label="Go to panel 3"></button>
+          </nav>
+
+        </div>
+      </div>
+    </section>
+    <!-- ============ PINNED SCROLL PANELS — COMPONENT END ============ -->
+
+    <!-- ============ EXPLORE MY WORK SECTION ============ -->
+    <section class="explore-section" id="work" aria-labelledby="explore-title">
+      <div class="container">
+
+        <header class="section-header explore-header reveal-blur">
+          <span class="section-tag">Featured Content</span>
+          <h2 class="section-title" id="explore-title">Explore My Work</h2>
+          <p class="section-desc">Click any category to watch selected explainers and high-converting VSLs.</p>
+        </header>
+
+        <div class="explore-grid">
+
+          <!-- Card 1: SaaS Explainers -->
+          <article class="explore-card reveal-blur" data-category="saas" tabindex="0" role="button"
+            aria-label="Explore SaaS Explainers - 2 videos">
+            <div class="card-thumb-wrap">
+              <div class="card-thumb-loop" data-speed="350">
+                <img src="Thumnail%20Placeholder-1/Screenshot%202026-08-05%20183233.png" class="loop-img active"
+                  alt="SaaS Explainer Preview 1">
+                <img src="Thumnail%20Placeholder-1/Screenshot%202026-08-05%20183304.png" class="loop-img"
+                  alt="SaaS Explainer Preview 2">
+                <img src="Thumnail%20Placeholder-1/Screenshot%202026-08-05%20183314.png" class="loop-img"
+                  alt="SaaS Explainer Preview 3">
+                <img src="Thumnail%20Placeholder-1/Screenshot%202026-08-05%20183323.png" class="loop-img"
+                  alt="SaaS Explainer Preview 4">
+                <img src="Thumnail%20Placeholder-1/Screenshot%202026-08-05%20183332.png" class="loop-img"
+                  alt="SaaS Explainer Preview 5">
+                <img src="Thumnail%20Placeholder-1/Screenshot%202026-08-05%20183341.png" class="loop-img"
+                  alt="SaaS Explainer Preview 6">
+                <img src="Thumnail%20Placeholder-1/Screenshot%202026-08-05%20183356.png" class="loop-img"
+                  alt="SaaS Explainer Preview 7">
+                <img src="Thumnail%20Placeholder-1/Screenshot%202026-08-05%20183402.png" class="loop-img"
+                  alt="SaaS Explainer Preview 8">
+                <img src="Thumnail%20Placeholder-1/Screenshot%202026-08-05%20183409.png" class="loop-img"
+                  alt="SaaS Explainer Preview 9">
+              </div>
+              <div class="card-play-overlay">
+                <div class="card-play-badge">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                    <path d="M8 5.14v14l11-7-11-7z" />
+                  </svg>
+                  <span>Play 2 Videos</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-divider"></div>
+
+            <div class="card-info">
+              <div class="card-tags">
+                <span class="card-tag">Explainer</span>
+                <span class="card-tag">Software demo</span>
+                <span class="card-tag">Software launch</span>
+              </div>
+              <h3 class="card-title">Saas Explainers</h3>
+              <p class="card-desc">showcase your product with intentional motion graphics</p>
+            </div>
+          </article>
+
+          <!-- Card 2: VSL -->
+          <article class="explore-card reveal-blur" data-category="vsl" tabindex="0" role="button"
+            aria-label="Explore VSL - 10 videos">
+            <div class="card-thumb-wrap">
+              <div class="card-thumb-loop" data-speed="350">
+                <img src="Thumbnail%20Placeholder-2/Screenshot%202026-08-05%20183753.png" class="loop-img active"
+                  alt="VSL Preview 1">
+                <img src="Thumbnail%20Placeholder-2/Screenshot%202026-08-05%20183805.png" class="loop-img"
+                  alt="VSL Preview 2">
+                <img src="Thumbnail%20Placeholder-2/Screenshot%202026-08-05%20183813.png" class="loop-img"
+                  alt="VSL Preview 3">
+                <img src="Thumbnail%20Placeholder-2/Screenshot%202026-08-05%20183931.png" class="loop-img"
+                  alt="VSL Preview 4">
+                <img src="Thumbnail%20Placeholder-2/Screenshot%202026-08-05%20183953.png" class="loop-img"
+                  alt="VSL Preview 5">
+                <img src="Thumbnail%20Placeholder-2/Screenshot%202026-08-05%20184021.png" class="loop-img"
+                  alt="VSL Preview 6">
+                <img src="Thumbnail%20Placeholder-2/Screenshot%202026-08-05%20201022.png" class="loop-img"
+                  alt="VSL Preview 7">
+                <img src="Thumbnail%20Placeholder-2/Screenshot%202026-08-05%20201112.png" class="loop-img"
+                  alt="VSL Preview 8">
+                <img src="Thumbnail%20Placeholder-2/Screenshot%202026-08-05%20201210.png" class="loop-img"
+                  alt="VSL Preview 9">
+                <img src="Thumbnail%20Placeholder-2/Screenshot%202026-08-05%20201224.png" class="loop-img"
+                  alt="VSL Preview 10">
+                <img src="Thumbnail%20Placeholder-2/Screenshot%202026-08-05%20201348.png" class="loop-img"
+                  alt="VSL Preview 11">
+              </div>
+              <div class="card-play-overlay">
+                <div class="card-play-badge">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                    <path d="M8 5.14v14l11-7-11-7z" />
+                  </svg>
+                  <span>Play 10 Videos</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-divider"></div>
+
+            <div class="card-info">
+              <div class="card-tags">
+                <span class="card-tag">Talking Head</span>
+                <span class="card-tag">Short Form</span>
+                <span class="card-tag">Long Form</span>
+              </div>
+              <h3 class="card-title">VSL</h3>
+              <p class="card-desc">connect with your audience through personal branding and get your business to the
+                next level</p>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+    <!-- ============ EXPLORE MY WORK SECTION END ============ -->
+
+    <!-- ============ CLIENTS / WORKED WITH SECTION ============ -->
+    <section class="worked-with-section" id="worked-with" aria-labelledby="worked-with-title">
+      <div class="container">
+        <header class="section-header worked-with-header reveal-blur">
+          <span class="section-tag">Trusted & Proven</span>
+          <h2 class="section-title" id="worked-with-title">Clients I've Worked With</h2>
+          <p class="section-desc">Delivering high converting motion design & SaaS explainer visual craft across industry
+            leading brands.</p>
+        </header>
+      </div>
+
+      <!-- Infinite Ticker Marquee Wrap -->
+      <div class="worked-with-marquee-wrap reveal-blur">
+        <div class="worked-with-track">
+          <!-- Strip 1 -->
+          <div class="worked-with-group">
+            <img src="assets/images/worked-with/slide-animation-combined.png"
+              alt="Clients Worked With - Kahf Browser, Kahf Guard, Kahf Internet, Montage Motion, SyncWave, Hulkenstein"
+              class="worked-with-strip-img">
+          </div>
+          <!-- Strip 2 (Duplicate for Seamless Infinite Loop) -->
+          <div class="worked-with-group" aria-hidden="true">
+            <img src="assets/images/worked-with/slide-animation-combined.png" alt="" class="worked-with-strip-img">
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ CLIENTS / WORKED WITH SECTION END ============ -->
+
+    <!-- ============ CHANNEL GROWTH & SMM STRATEGY SECTION ============ -->
+    <section class="smm-growth-section" id="growth" aria-labelledby="growth-title">
+      <div class="container">
+
+        <!-- Section Header -->
+        <header class="section-header smm-header reveal-blur">
+          <span class="section-tag smm-tag">HULKENSTEIN CASE STUDY & CHANNEL MANAGEMENT</span>
+          <h2 class="section-title" id="growth-title">Hulkenstein Growth: From 0 to 35.5K+ Subscribers & 3.6M+ Views
+          </h2>
+          <p class="section-desc">
+            This channel growth work was done exclusively for my client Hulkenstein. I created the channel under my
+            name, edited every video, and managed the page from 0 to over 35K subscribers using high impact talking head
+            VSLs.
+          </p>
+        </header>
+
+        <!-- Proven Performance Metrics Grid -->
+        <div class="smm-stats-grid reveal-blur">
+          <div class="smm-stat-card">
+            <div class="smm-stat-icon">📈</div>
+            <div class="smm-stat-val" data-target="3.6M+">3.6M+</div>
+            <div class="smm-stat-label">Hulkenstein Channel Views</div>
+            <div class="smm-stat-sub">Lifetime Organic Reach</div>
+          </div>
+
+          <div class="smm-stat-card smm-stat-card--highlight">
+            <div class="smm-stat-icon">⚡</div>
+            <div class="smm-stat-val" data-target="35.5K+">35.5K+</div>
+            <div class="smm-stat-label">Subscribers Gained</div>
+            <div class="smm-stat-sub">Grown from 0 with 37 Videos</div>
+          </div>
+
+          <div class="smm-stat-card">
+            <div class="smm-stat-icon">⏱️</div>
+            <div class="smm-stat-val" data-target="113.6K">113.6K</div>
+            <div class="smm-stat-label">Watch Time (Hours)</div>
+            <div class="smm-stat-sub">High Audience Retention</div>
+          </div>
+
+          <div class="smm-stat-card">
+            <div class="smm-stat-icon">🔥</div>
+            <div class="smm-stat-val" data-target="455K+">455K+</div>
+            <div class="smm-stat-label">Top Video Views</div>
+            <div class="smm-stat-sub">Single Talking Head VSL</div>
+          </div>
+        </div>
+
+        <!-- Interactive Proof & Case Study Showcase Box -->
+        <div class="smm-proof-box reveal-blur">
+          <div class="smm-proof-header">
+            <div class="smm-proof-badge">
+              <span class="smm-live-pulse"></span>
+              VERIFIED YOUTUBE STUDIO PROOF FOR HULKENSTEIN
+            </div>
+            <h3 class="smm-proof-title">Hulkenstein YouTube Studio Case Study</h3>
+          </div>
+
+          <!-- Proof Navigation Tabs -->
+          <div class="smm-proof-tabs" role="tablist">
+            <button class="smm-tab-btn active" data-tab="analytics" role="tab" aria-selected="true">
+              <span class="tab-icon">📊</span> 3.6M Views Analytics
+            </button>
+            <button class="smm-tab-btn" data-tab="channel" role="tab" aria-selected="false">
+              <span class="tab-icon">🎬</span> 35.5K Sub Channel
+            </button>
+            <button class="smm-tab-btn" data-tab="ownership" role="tab" aria-selected="false">
+              <span class="tab-icon">🔑</span> Studio Customization
+            </button>
+          </div>
+
+          <!-- Proof Images Display Frame -->
+          <div class="smm-proof-frame">
+
+            <div class="smm-proof-panel active" id="tab-analytics">
+              <div class="smm-proof-img-wrap" id="smmAnalyticsWrap">
+                <img src="assets/images/smm/smm-analytics-proof.png"
+                  alt="YouTube Studio Lifetime Analytics 3.6M Views and 35.5K Subscribers" class="smm-proof-img">
+                <div class="smm-proof-zoom-hint">🔍 Click image to inspect full high res analytics</div>
+              </div>
+              <div class="smm-proof-caption">
+                <strong>Verified Analytics:</strong> Over <strong>3.6 Million Views</strong> and <strong>113,600+ Watch
+                  Hours</strong> generated for Hulkenstein through clean talking head VSL editing, thumbnail strategy,
+                and engaging storytelling.
+              </div>
+            </div>
+
+            <div class="smm-proof-panel" id="tab-channel">
+              <div class="smm-proof-img-wrap" id="smmChannelWrap">
+                <img src="assets/images/smm/smm-channel-overview.png"
+                  alt="YouTube Channel Overview R H Rihan 35.5k subscribers" class="smm-proof-img">
+                <div class="smm-proof-zoom-hint">🔍 Click image to inspect full channel layout</div>
+              </div>
+              <div class="smm-proof-caption">
+                <strong>Hulkenstein Channel Page:</strong> Built and managed under <strong>R H Rihan</strong> from
+                <strong>0 to 35,500+ subscribers</strong> with 37 talking head VSL videos.
+              </div>
+            </div>
+
+            <div class="smm-proof-panel" id="tab-ownership">
+              <div class="smm-proof-img-wrap" id="smmOwnershipWrap">
+                <img src="assets/images/smm/smm-studio-ownership.png"
+                  alt="YouTube Studio Customization and Channel Management Ownership" class="smm-proof-img">
+                <div class="smm-proof-zoom-hint">🔍 Click image to inspect studio settings</div>
+              </div>
+              <div class="smm-proof-caption">
+                <strong>Full Channel Management:</strong> Handled channel setup, branding, video editing, title
+                optimization, and page management for Hulkenstein.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- High-Conversion FOMO Retainer Banner -->
+        <div class="smm-fomo-banner reveal-blur">
+          <div class="smm-fomo-content">
+            <div class="smm-fomo-tag">
+              <span class="fomo-fire-icon">🔥</span> CHANNEL & PAGE MANAGEMENT
+            </div>
+            <h3 class="smm-fomo-heading">
+              Want Me to Manage and Grow Your Channel Next?
+            </h3>
+            <p class="smm-fomo-sub">
+              I can manage your channels and social pages, craft your talking head VSLs, and grow your audience from
+              zero. I only take on <strong>2 management clients at a time</strong> so I can give your channel my full
+              focus.
+            </p>
+          </div>
+          <div class="smm-fomo-action">
+            <a href="#contact" class="btn-pill btn-fomo-claim" id="claimSmmBtn">
+              <span>Hire Me for Your Channel</span>
+              <span class="btn-arrow">→</span>
+            </a>
+            <span class="smm-fomo-spots">⚡ Only 2 spots available right now</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- ============ FREQUENTLY ASKED QUESTIONS SECTION ============ -->
+    <section class="faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+
+        <header class="section-header faq-header reveal-blur">
+          <h2 class="faq-main-title" id="faq-title">
+            Frequently asked <span class="faq-title-italic">questions</span>
+          </h2>
+        </header>
+
+        <div class="faq-accordion-container reveal-blur">
+
+          <!-- FAQ Item 1 -->
+          <div class="faq-item">
+            <button class="faq-question-btn" aria-expanded="false">
+              <span class="faq-question-text">How much do you charge for a video?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" class="faq-line-v"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer-panel">
+              <p class="faq-answer-text">
+                Pricing depends on the overall scope, length, and complexity of the video. Custom edits typically start
+                from $50 per video.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ Item 2 -->
+          <div class="faq-item">
+            <button class="faq-question-btn" aria-expanded="false">
+              <span class="faq-question-text">Do you provide background music in the videos?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" class="faq-line-v"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer-panel">
+              <p class="faq-answer-text">
+                For personal faith reasons, I don't produce or edit videos featuring music, immodest females, or
+                explicit language.And, I am not responsible if you add anything like that afterwards.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ Item 3 -->
+          <div class="faq-item">
+            <button class="faq-question-btn" aria-expanded="false">
+              <span class="faq-question-text">How much experience do you have?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" class="faq-line-v"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer-panel">
+              <p class="faq-answer-text">
+                I have over 2 years of experience specializing in high converting motion design, VSLs, SaaS explainer
+                videos, and short form social content.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ Item 4 -->
+          <div class="faq-item">
+            <button class="faq-question-btn" aria-expanded="false">
+              <span class="faq-question-text">Do you work full-time or freelance?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" class="faq-line-v"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer-panel">
+              <p class="faq-answer-text">
+                I work exclusively as a freelance motion designer and dedicated client retainer partner, allowing me to
+                give full focus and quality to each client.As of right now I can only work remotely per
+                project/Freelance/Contractual.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ Item 5 -->
+          <div class="faq-item">
+            <button class="faq-question-btn" aria-expanded="false">
+              <span class="faq-question-text">What is your typical turnaround time?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" class="faq-line-v"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer-panel">
+              <p class="faq-answer-text">
+                Standard videos usually take between 1 to 3 days. For more complex animation or long form projects,
+                turnaround is around 7 days.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ Item 6 -->
+          <div class="faq-item">
+            <button class="faq-question-btn" aria-expanded="false">
+              <span class="faq-question-text">Can you edit custom styles outside of what's listed?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" class="faq-line-v"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer-panel">
+              <p class="faq-answer-text">
+                Yes, absolutely! Just reach out via email or WhatsApp with your reference videos and project brief, and
+                we'll discuss the details.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+    <!-- ============ FREQUENTLY ASKED QUESTIONS SECTION END ============ -->
+
+    <!-- CONTACT / INQUIRY SECTION -->
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+
+        <div class="contact-box reveal-blur">
+
+          <!-- Faith Principles Note Box -->
+          <div class="contact-faith-note">
+            <p class="contact-faith-note-text">
+              <strong>Note:</strong> I don't produce or edit videos featuring music, immodest females, or explicit
+              language due to personal faith principles.And, I am not responsible if you add anything like that
+              afterwards.
+            </p>
+          </div>
+
+          <div class="section-header" style="margin-bottom: 2.5rem;">
+            <span class="section-tag">Let's Connect</span>
+            <h2 class="section-title">Ready to Start Your Next Project?</h2>
+            <p class="section-desc">
+              Have a project in mind? Email me directly or chat on <strong>WhatsApp</strong> to discuss your vision,
+              book a call, or lock in your project!
+            </p>
+          </div>
+
+          <div class="contact-actions-grid">
+
+            <div class="contact-card">
+              <div class="contact-card-icon">✉️</div>
+              <h3 class="contact-card-title">Email Directly</h3>
+              <p class="contact-card-text">Send your project overview, timeline, or brief anytime.</p>
+              <a href="mailto:rhrihan645@gmail.com" class="btn-pill btn-left-project contact-action-btn">
+                <span>rhrihan645@gmail.com</span>
+              </a>
+            </div>
+
+            <div class="contact-card contact-card--highlight">
+              <div class="contact-card-icon">💬</div>
+              <h3 class="contact-card-title">Direct WhatsApp Chat</h3>
+              <p class="contact-card-text">Instant chat to talk about your project, book a call, or lock in your spot.
+              </p>
+              <a href="https://wa.me/8801759157451" target="_blank" rel="noopener noreferrer"
+                class="btn-pill btn-right-work contact-action-btn">
+                <span>Chat on WhatsApp</span>
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+
+        <div></div>
+
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/rakibul-hasan-rihan-45a0502b4" target="_blank" class="social-icon" title="LinkedIn">in</a>
+          <a href="https://www.youtube.com/channel/UCKXziW6g4WSlizSY_tE7U_A" target="_blank" class="social-icon" title="YouTube">▶</a>
+        </div>
+
+      </div>
+
+      <div
+        style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 1.5rem;">
+        <p class="copyright-text">© 2026 Rakibul Hasan Rihan. All rights reserved.</p>
+        <p class="copyright-text">Local Time: <span id="liveClockWidget"
+            style="color: var(--accent-cyan); font-family: var(--font-mono);">--:--:--</span></p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- EXPLORE WORK LIGHTBOX MODAL -->
+  <div class="explore-modal-backdrop" id="exploreModal" role="dialog" aria-modal="true"
+    aria-labelledby="exploreModalTitle" aria-hidden="true">
+    <div class="explore-modal-panel" id="exploreModalPanel">
+      <div class="explore-modal-header">
+        <div>
+          <p class="explore-modal-eyebrow">SELECTED WORK</p>
+          <h3 class="explore-modal-title" id="exploreModalTitle">Saas Explainers</h3>
+        </div>
+        <button class="explore-modal-close" id="exploreModalClose" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="explore-player-wrap" id="explorePlayerWrap">
+        <iframe id="exploreIframe" src="" allow="autoplay; encrypted-media; fullscreen" allowfullscreen
+          title="Portfolio Video Player"></iframe>
+      </div>
+
+      <div class="explore-modal-footer">
+        <button class="explore-nav-btn" id="exploreNavPrev" aria-label="Previous video">&#8592; Prev</button>
+        <span class="explore-nav-counter" id="exploreNavCounter">1 / 2</span>
+        <button class="explore-nav-btn" id="exploreNavNext" aria-label="Next video">Next &#8594;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SMM PROOF IMAGE LIGHTBOX MODAL -->
+  <div class="smm-modal-backdrop" id="smmModal" role="dialog" aria-modal="true" aria-labelledby="smmModalTitle"
+    aria-hidden="true">
+    <div class="smm-modal-panel">
+      <div class="smm-modal-header">
+        <div>
+          <p class="smm-modal-eyebrow">VERIFIED YOUTUBE STUDIO PROOF</p>
+          <h3 class="smm-modal-title" id="smmModalTitle">Analytics Inspection</h3>
+        </div>
+        <button class="smm-modal-close" id="smmModalClose" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="smm-modal-body">
+        <img id="smmModalImg" src="" alt="High Res Proof Inspection" class="smm-modal-img">
+      </div>
+    </div>
+  </div>
+
+  <!-- WHATSAPP FLOATING BUTTON -->
+  <a href="https://wa.me/8801759157451" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+      <path
+        d="M12.01 2.01c-5.52 0-9.99 4.47-9.99 9.99 0 1.89.53 3.65 1.45 5.14L2 22l4.98-1.31c1.47.85 3.19 1.32 5.03 1.32 5.52 0 9.99-4.47 9.99-9.99s-4.47-9.99-9.99-9.99zm5.34 14.37c-.24.67-1.39 1.28-1.92 1.35-.5.06-1.12.14-3.52-.86-2.88-1.2-4.73-4.14-4.88-4.34-.14-.2-1.16-1.55-1.16-2.95s.74-2.09.99-2.36c.26-.28.55-.35.73-.35.18 0 .36 0 .52.01.18.01.42-.07.65.49.24.58.82 2.01.89 2.15.07.14.12.31.02.5-.1.2-.15.31-.3.49-.15.18-.32.4-.45.54-.14.15-.29.31-.12.6.17.29.77 1.27 1.66 2.06 1.15 1.02 2.12 1.34 2.4 1.48.29.14.45.12.62-.07.17-.19.74-.86.94-1.15.2-.29.39-.24.65-.14.26.1 1.67.79 1.95.93.29.14.48.21.55.33.07.12.07.72-.17 1.39z" />
+    </svg>
+  </a>
+
+  <!-- JavaScript -->
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

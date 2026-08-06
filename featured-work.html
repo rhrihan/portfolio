@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Featured Work — Rihan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:        #FEFEF4;
+      --peach:        #FFE7C4;
+      --peach-deep:   #FFD3A0;
+      --panel:        #191919;
+      --tag-fill:     #272727;
+      --tag-border:   rgba(255,255,255,.07);
+      --tag-text:     #cfcbc2;
+      --accent:       #35291D;
+      --accent-border:#5c4a35;
+      --accent-text:  #F4E9DA;
+      --title-cream:  #F5F1E6;
+      --desc-muted:   #8f8a7d;
+      --ink:          #201c14;
+      --ink-soft:     #a29c8d;
+      --gold:         #E7C888;
+
+      --ease-out-expo: cubic-bezier(.16,1,.3,1);
+      --ease-spring:   cubic-bezier(.34,1.56,.64,1);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* ============================================================
+       SECTION WRAPPER
+       ============================================================ */
+    .fw-section {
+      background: var(--cream);
+    }
+
+    .fw-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 88px 32px 0;
+    }
+
+    /* ============================================================
+       HEADER
+       ============================================================ */
+    .fw-header {
+      margin-bottom: 40px;
+    }
+
+    .fw-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .fw-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    /* ============================================================
+       GRID
+       ============================================================ */
+    .fw-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(240px, 320px));
+      gap: 22px;
+      justify-content: start;
+      padding-bottom: 64px;
+    }
+
+    @media (max-width: 640px) {
+      .fw-grid {
+        grid-template-columns: minmax(0, 320px);
+      }
+      .fw-container {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
+
+    /* ============================================================
+       CARD
+       ============================================================ */
+    .fw-card {
+      background: var(--panel);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform .45s var(--ease-out-expo),
+                  box-shadow .45s var(--ease-out-expo);
+      outline: none;
+    }
+
+    .fw-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 28px 60px rgba(0,0,0,.28), 0 8px 20px rgba(0,0,0,.16);
+    }
+
+    .fw-card:focus-visible {
+      box-shadow: 0 0 0 3px var(--gold), 0 28px 60px rgba(0,0,0,.28);
+    }
+
+    /* ---- Thumbnail area ---- */
+    .fw-thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #111;
+      flex-shrink: 0;
+    }
+
+    .fw-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .55s var(--ease-out-expo);
+    }
+
+    .fw-card:hover .fw-thumb-img {
+      transform: scale(1.04);
+    }
+
+    /* Gradient overlay always present at bottom */
+    .fw-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,10,5,.72) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    /* Hover overlay */
+    .fw-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15,10,5,.42);
+      opacity: 0;
+      transition: opacity .35s ease;
+      z-index: 2;
+    }
+
+    .fw-card:hover .fw-thumb-overlay,
+    .fw-card:focus-visible .fw-thumb-overlay {
+      opacity: 1;
+    }
+
+    /* Play button */
+    .fw-play-btn {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.55);
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      transform: scale(.85);
+      transition: transform .4s var(--ease-spring),
+                  background .3s ease,
+                  border-color .3s ease;
+    }
+
+    .fw-card:hover .fw-play-btn {
+      transform: scale(1);
+      background: rgba(255,255,255,.22);
+      border-color: rgba(255,255,255,.8);
+    }
+
+    .fw-play-btn svg {
+      width: 22px;
+      height: 22px;
+      margin-left: 3px;
+    }
+
+    /* Count pill glassmorphic */
+    .fw-count-pill {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 3;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: rgba(25,25,25,.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.12);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,.85);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .fw-count-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ---- Card Body ---- */
+    .fw-card-body {
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+    }
+
+    /* Tags row */
+    .fw-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .fw-tag {
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--tag-text);
+      background: var(--tag-fill);
+      border: 1px solid var(--tag-border);
+      padding: 4px 10px 4px 11px;
+      border-radius: 4px;
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+      white-space: nowrap;
+    }
+
+    .fw-badge-accent {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      background: var(--accent);
+      border: 1px solid var(--accent-border);
+      padding: 4px 9px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* Title */
+    .fw-card-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--title-cream);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    /* Description */
+    .fw-card-desc {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--desc-muted);
+    }
+
+    /* ============================================================
+       FOOTER BANNER
+       ============================================================ */
+    .fw-footer-banner {
+      background: linear-gradient(120deg, var(--peach) 0%, var(--peach-deep) 100%);
+      padding: 28px 32px;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      align-items: flex-end;
+    }
+
+    .fw-footer-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .fw-footer-link {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      cursor: pointer;
+      transition: color .25s ease;
+    }
+
+    .fw-footer-link:hover { color: #6b4f29; }
+
+    /* ============================================================
+       MODAL / LIGHTBOX
+       ============================================================ */
+    .fw-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: rgba(15,11,7,.88);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .35s ease;
+    }
+
+    .fw-modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .fw-modal-panel {
+      background: #141210;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(22px) scale(.97);
+      transition: transform .45s var(--ease-out-expo);
+      max-height: 96vh;
+    }
+
+    .fw-modal-backdrop.is-open .fw-modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Modal header */
+    .fw-modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 20px 22px 14px;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .fw-modal-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    .fw-modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 500;
+      color: var(--title-cream);
+      line-height: 1.15;
+    }
+
+    .fw-modal-close {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.7);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .25s ease, color .25s ease;
+      outline: none;
+    }
+
+    .fw-modal-close:hover { background: rgba(255,255,255,.15); color: #fff; }
+    .fw-modal-close:focus-visible { box-shadow: 0 0 0 2px var(--gold); }
+    .fw-modal-close svg { width: 16px; height: 16px; }
+
+    /* Player frame */
+    .fw-player-wrap {
+      position: relative;
+      background: #0a0a0a;
+      overflow: hidden;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .fw-player-wrap.is-horizontal {
+      aspect-ratio: 16 / 9;
+    }
+
+    .fw-player-wrap.is-vertical {
+      aspect-ratio: 9 / 16;
+      max-height: 76vh;
+      margin: 0 auto;
+    }
+
+    .fw-player-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s var(--ease-out-expo);
+    }
+
+    .fw-player-wrap:hover .fw-player-poster { transform: scale(1.02); }
+
+    /* Poster play button */
+    .fw-poster-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(231,200,136,.18);
+      border: 2px solid rgba(231,200,136,.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      pointer-events: none;
+      transition: transform .4s var(--ease-spring), background .3s ease;
+    }
+
+    .fw-player-wrap:hover .fw-poster-play {
+      transform: translate(-50%,-50%) scale(1.1);
+      background: rgba(231,200,136,.3);
+    }
+
+    .fw-poster-play svg { width: 26px; height: 26px; margin-left: 4px; }
+
+    /* iframe */
+    .fw-player-iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: none;
+    }
+
+    .fw-player-iframe.is-active { display: block; }
+
+    /* Modal nav footer */
+    .fw-modal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px 18px;
+      flex-shrink: 0;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+
+    .fw-nav-btn {
+      padding: 8px 20px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.05);
+      color: rgba(255,255,255,.7);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .25s ease, color .25s ease, border-color .25s ease;
+      outline: none;
+    }
+
+    .fw-nav-btn:hover:not(:disabled) {
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      border-color: rgba(255,255,255,.22);
+    }
+
+    .fw-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .fw-nav-btn:focus-visible { box-shadow: 0 0 0 2px var(--gold); }
+
+    .fw-nav-counter {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--desc-muted);
+    }
+
+    /* ============================================================
+       REDUCED MOTION
+       ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      .fw-card,
+      .fw-thumb-img,
+      .fw-thumb-overlay,
+      .fw-play-btn,
+      .fw-modal-backdrop,
+      .fw-modal-panel,
+      .fw-player-poster,
+      .fw-poster-play { transition: none !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     FEATURED WORK SECTION
+     ============================================================ -->
+<section class="fw-section" aria-labelledby="fw-title">
+
+  <div class="fw-container">
+
+    <!-- Header -->
+    <header class="fw-header">
+      <p class="fw-subtitle">A mix of different kinds of projects</p>
+      <h2 class="fw-title" id="fw-title">Take a look at my work</h2>
+    </header>
+
+    <!-- Grid -->
+    <div class="fw-grid">
+
+      <!-- Card 1: SaaS Explainer -->
+      <article
+        class="fw-card"
+        role="button"
+        tabindex="0"
+        aria-label="Open SaaS Explainer videos, 2 videos"
+        data-category="saas"
+      >
+        <div class="fw-thumb">
+          <img
+            class="fw-thumb-img"
+            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=640&q=80&auto=format"
+            alt="SaaS Explainer project thumbnail"
+            loading="lazy"
+          >
+          <div class="fw-thumb-overlay" aria-hidden="true">
+            <div class="fw-play-btn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+            </div>
+          </div>
+          <div class="fw-count-pill" aria-hidden="true">
+            <span class="fw-count-dot"></span>2 videos
+          </div>
+        </div>
+        <div class="fw-card-body">
+          <div class="fw-tags">
+            <span class="fw-badge-accent">Explainer</span>
+            <span class="fw-tag">Motion Graphics</span>
+            <span class="fw-tag">2D and 3D Animation</span>
+            <span class="fw-tag">Personalized Storyboard</span>
+          </div>
+          <h3 class="fw-card-title">SaaS Explainer</h3>
+          <p class="fw-card-desc">Turning a dashboard full of features into a story people actually stick around to finish.</p>
+        </div>
+      </article>
+
+      <!-- Card 2: VSL -->
+      <article
+        class="fw-card"
+        role="button"
+        tabindex="0"
+        aria-label="Open VSL videos, 10 videos"
+        data-category="vsl"
+      >
+        <div class="fw-thumb">
+          <img
+            class="fw-thumb-img"
+            src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=640&q=80&auto=format"
+            alt="VSL project thumbnail"
+            loading="lazy"
+          >
+          <div class="fw-thumb-overlay" aria-hidden="true">
+            <div class="fw-play-btn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+            </div>
+          </div>
+          <div class="fw-count-pill" aria-hidden="true">
+            <span class="fw-count-dot"></span>10 videos
+          </div>
+        </div>
+        <div class="fw-card-body">
+          <div class="fw-tags">
+            <span class="fw-badge-accent">VSL</span>
+            <span class="fw-tag">Talking Head</span>
+            <span class="fw-tag">Long Form</span>
+            <span class="fw-tag">Short Form</span>
+          </div>
+          <h3 class="fw-card-title">VSL</h3>
+          <p class="fw-card-desc">Long, persuasive, and built to do one job — get the viewer to say yes by the end.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- Footer Banner -->
+  <div class="fw-footer-banner">
+    <span class="fw-footer-label">Got a project in mind?</span>
+    <a href="#contact" class="fw-footer-link" id="fw-footer-talk">Let's talk</a>
+  </div>
+
+</section>
+
+
+<!-- ============================================================
+     MODAL LIGHTBOX
+     ============================================================ -->
+<div
+  class="fw-modal-backdrop"
+  id="fwModal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="fwModalTitle"
+  aria-hidden="true"
+>
+  <div class="fw-modal-panel" id="fwModalPanel">
+
+    <div class="fw-modal-header">
+      <div>
+        <p class="fw-modal-eyebrow">Selected Work</p>
+        <h2 class="fw-modal-title" id="fwModalTitle">SaaS Explainer</h2>
+      </div>
+      <button class="fw-modal-close" id="fwModalClose" aria-label="Close lightbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="fw-player-wrap is-horizontal" id="fwPlayerWrap">
+      <img class="fw-player-poster" id="fwPlayerPoster" src="" alt="Video poster">
+      <div class="fw-poster-play" id="fwPosterPlay" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+      </div>
+      <iframe
+        class="fw-player-iframe"
+        id="fwPlayerIframe"
+        allow="autoplay; encrypted-media; fullscreen"
+        allowfullscreen
+        title="Video player"
+      ></iframe>
+    </div>
+
+    <div class="fw-modal-nav">
+      <button class="fw-nav-btn" id="fwNavPrev" aria-label="Previous video">&#8592; Prev</button>
+      <span class="fw-nav-counter" id="fwNavCounter" aria-live="polite">1 / 2</span>
+      <button class="fw-nav-btn" id="fwNavNext" aria-label="Next video">Next &#8594;</button>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+  /* ============================================================
+     VIDEO DATA
+     Replace YouTube IDs below with your actual video IDs.
+     orientation: 'h' = horizontal (16:9) | 'v' = vertical (9:16)
+     ============================================================ */
+  const VIDEO_DATA = {
+    saas: [
+      { id: 'dQw4w9WgXcQ', orientation: 'h' },
+      { id: 'jNQXAC9IVRw', orientation: 'v' }
+    ],
+    vsl: [
+      { id: 'ScMzIvxBSi4', orientation: 'h' },
+      { id: 'YQHsXMglC9A', orientation: 'h' },
+      { id: 'kJQP7kiw5Fk', orientation: 'h' },
+      { id: 'L_jWHffIx5E', orientation: 'v' },
+      { id: 'fJ9rUzIMcZQ', orientation: 'h' },
+      { id: 'CevxZvSJLk8', orientation: 'v' },
+      { id: 'JGwWNGJdvx8', orientation: 'h' },
+      { id: 'pRpeEdMmmQ0', orientation: 'h' },
+      { id: 'hT_nvWreIhg', orientation: 'v' },
+      { id: '60ItHLz5WEA', orientation: 'h' }
+    ]
+  };
+
+  const CATEGORY_TITLES = { saas: 'SaaS Explainer', vsl: 'VSL' };
+
+  /* ── Helpers to build YouTube poster URLs ── */
+  function posterUrl(id) {
+    return 'https://img.youtube.com/vi/' + id + '/maxresdefault.jpg';
+  }
+
+  /* ── State ── */
+  let cat      = null;
+  let idx      = 0;
+  let prevFocus = null;
+
+  /* ── DOM refs ── */
+  const modal      = document.getElementById('fwModal');
+  const panel      = document.getElementById('fwModalPanel');
+  const closeBtn   = document.getElementById('fwModalClose');
+  const modalTitle = document.getElementById('fwModalTitle');
+  const playerWrap = document.getElementById('fwPlayerWrap');
+  const poster     = document.getElementById('fwPlayerPoster');
+  const posterPlay = document.getElementById('fwPosterPlay');
+  const iframe     = document.getElementById('fwPlayerIframe');
+  const prevBtn    = document.getElementById('fwNavPrev');
+  const nextBtn    = document.getElementById('fwNavNext');
+  const counter    = document.getElementById('fwNavCounter');
+
+  /* ── Open ── */
+  function openModal(category) {
+    cat       = category;
+    idx       = 0;
+    prevFocus = document.activeElement;
+    loadSlide(0);
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => setTimeout(() => closeBtn.focus(), 50));
+  }
+
+  /* ── Close ── */
+  function closeModal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    stopVideo();
+    if (prevFocus) { prevFocus.focus(); prevFocus = null; }
+  }
+
+  /* ── Load slide ── */
+  function loadSlide(i) {
+    const videos = VIDEO_DATA[cat];
+    const v      = videos[i];
+    stopVideo();
+    idx = i;
+    modalTitle.textContent = CATEGORY_TITLES[cat];
+    counter.textContent    = (i + 1) + ' / ' + videos.length;
+    prevBtn.disabled       = i === 0;
+    nextBtn.disabled       = i === videos.length - 1;
+    playerWrap.classList.remove('is-horizontal','is-vertical');
+    playerWrap.classList.add(v.orientation === 'v' ? 'is-vertical' : 'is-horizontal');
+    poster.src            = posterUrl(v.id);
+    poster.style.display  = 'block';
+    posterPlay.style.display = 'flex';
+    iframe.classList.remove('is-active');
+    iframe.src = '';
+  }
+
+  /* ── Play (swap poster for iframe) ── */
+  function playVideo() {
+    const v = VIDEO_DATA[cat][idx];
+    iframe.src = 'https://www.youtube.com/embed/' + v.id + '?autoplay=1&rel=0&modestbranding=1';
+    iframe.classList.add('is-active');
+    poster.style.display     = 'none';
+    posterPlay.style.display = 'none';
+  }
+
+  function stopVideo() {
+    iframe.src = '';
+    iframe.classList.remove('is-active');
+  }
+
+  function goTo(i) {
+    if (i < 0 || i >= VIDEO_DATA[cat].length) return;
+    loadSlide(i);
+  }
+
+  /* ── Focus trap ── */
+  function getFocusable() {
+    return Array.from(panel.querySelectorAll(
+      'button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'
+    )).filter(el => !el.disabled && !el.closest('[aria-hidden="true"]'));
+  }
+
+  /* ── Keyboard ── */
+  document.addEventListener('keydown', e => {
+    if (!modal.classList.contains('is-open')) return;
+
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); goTo(idx - 1); return; }
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(idx + 1); return; }
+
+    /* Focus trap */
+    if (e.key === 'Tab') {
+      const focusable = getFocusable();
+      const first = focusable[0];
+      const last  = focusable[focusable.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+      } else {
+        if (document.activeElement === last)  { e.preventDefault(); first.focus(); }
+      }
+    }
+  });
+
+  /* ── Card activation ── */
+  document.querySelectorAll('.fw-card').forEach(card => {
+    const activate = () => openModal(card.dataset.category);
+    card.addEventListener('click', activate);
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+    });
+  });
+
+  /* ── Modal controls ── */
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  playerWrap.addEventListener('click', () => {
+    if (poster.style.display !== 'none') playVideo();
+  });
+  prevBtn.addEventListener('click', () => goTo(idx - 1));
+  nextBtn.addEventListener('click', () => goTo(idx + 1));
+
+  /* ── "Let's talk" smooth scroll ── */
+  document.getElementById('fw-footer-talk').addEventListener('click', e => {
+    const target = document.querySelector('#contact');
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+</script>
+
+</body>
+</html>
