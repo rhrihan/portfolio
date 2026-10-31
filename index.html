@@ -117,7 +117,7 @@
           <p class="hero-body-text reveal-words delay-2">
             The novelty of automated video is fading, leaving behind a sea of generic, "good enough" content. When
             anyone can generate a generic visual, intentional craft and human taste become your only real
-            differentiators. From SaaS explainers to VSLs, I help ensure your brand locks distinct, premium, and
+            differentiators. From SaaS explainers to VSLs, I help ensure your brand looks distinct, premium, and
             impossible to replicate.
           </p>
 
@@ -614,7 +614,7 @@
             </button>
             <div class="faq-answer-panel">
               <p class="faq-answer-text">
-                Yes, absolutely! Just reach out via email or WhatsApp with your reference videos and project brief, and
+                Yes, absolutely! Just reach out via email with your reference videos and project brief, and
                 we'll discuss the details.
               </p>
             </div>
@@ -646,30 +646,19 @@
             <span class="section-tag">Let's Connect</span>
             <h2 class="section-title">Ready to Start Your Next Project?</h2>
             <p class="section-desc">
-              Have a project in mind? Email me directly or chat on <strong>WhatsApp</strong> to discuss your vision,
+              Have a project in mind? Email me directly to discuss your vision,
               book a call, or lock in your project!
             </p>
           </div>
 
-          <div class="contact-actions-grid">
+          <div class="contact-actions-grid single-card">
 
-            <div class="contact-card">
+            <div class="contact-card contact-card--highlight">
               <div class="contact-card-icon">✉️</div>
               <h3 class="contact-card-title">Email Directly</h3>
               <p class="contact-card-text">Send your project overview, timeline, or brief anytime.</p>
               <a href="mailto:rhrihan645@gmail.com" class="btn-pill btn-left-project contact-action-btn">
                 <span>rhrihan645@gmail.com</span>
-              </a>
-            </div>
-
-            <div class="contact-card contact-card--highlight">
-              <div class="contact-card-icon">💬</div>
-              <h3 class="contact-card-title">Direct WhatsApp Chat</h3>
-              <p class="contact-card-text">Instant chat to talk about your project, book a call, or lock in your spot.
-              </p>
-              <a href="https://wa.me/8801759157451" target="_blank" rel="noopener noreferrer"
-                class="btn-pill btn-right-work contact-action-btn">
-                <span>Chat on WhatsApp</span>
               </a>
             </div>
 
@@ -690,8 +679,10 @@
         <div></div>
 
         <div class="social-links">
-          <a href="https://www.linkedin.com/in/rakibul-hasan-rihan-45a0502b4" target="_blank" class="social-icon" title="LinkedIn">in</a>
-          <a href="https://www.youtube.com/channel/UCKXziW6g4WSlizSY_tE7U_A" target="_blank" class="social-icon" title="YouTube">▶</a>
+          <a href="https://www.linkedin.com/in/rakibul-hasan-rihan-45a0502b4" target="_blank" class="social-icon"
+            title="LinkedIn">in</a>
+          <a href="https://www.youtube.com/channel/UCKXziW6g4WSlizSY_tE7U_A" target="_blank" class="social-icon"
+            title="YouTube">▶</a>
         </div>
 
       </div>
@@ -748,13 +739,53 @@
     </div>
   </div>
 
-  <!-- WHATSAPP FLOATING BUTTON -->
-  <a href="https://wa.me/8801759157451" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
-      <path
-        d="M12.01 2.01c-5.52 0-9.99 4.47-9.99 9.99 0 1.89.53 3.65 1.45 5.14L2 22l4.98-1.31c1.47.85 3.19 1.32 5.03 1.32 5.52 0 9.99-4.47 9.99-9.99s-4.47-9.99-9.99-9.99zm5.34 14.37c-.24.67-1.39 1.28-1.92 1.35-.5.06-1.12.14-3.52-.86-2.88-1.2-4.73-4.14-4.88-4.34-.14-.2-1.16-1.55-1.16-2.95s.74-2.09.99-2.36c.26-.28.55-.35.73-.35.18 0 .36 0 .52.01.18.01.42-.07.65.49.24.58.82 2.01.89 2.15.07.14.12.31.02.5-.1.2-.15.31-.3.49-.15.18-.32.4-.45.54-.14.15-.29.31-.12.6.17.29.77 1.27 1.66 2.06 1.15 1.02 2.12 1.34 2.4 1.48.29.14.45.12.62-.07.17-.19.74-.86.94-1.15.2-.29.39-.24.65-.14.26.1 1.67.79 1.95.93.29.14.48.21.55.33.07.12.07.72-.17 1.39z" />
-    </svg>
-  </a>
+  <!-- ACADEMIC NOTICE WARNING POPUP MODAL -->
+  <div class="academic-notice-backdrop" id="academicNoticeModal" role="dialog" aria-modal="true"
+    aria-labelledby="academicNoticeTitle" aria-describedby="academicNoticeDesc" aria-hidden="true">
+    <div class="academic-notice-card" id="academicNoticeCard">
+      <!-- Top amber glow accent -->
+      <div class="academic-notice-glow"></div>
+
+      <!-- Close button -->
+      <button class="academic-notice-close" id="academicNoticeClose" aria-label="Close notice">&times;</button>
+
+      <!-- Warning Icon & Badge -->
+      <div class="academic-notice-icon-wrap">
+        <div class="academic-notice-icon-halo"></div>
+        <div class="academic-notice-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.3"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            <line x1="12" y1="9" x2="12" y2="13" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="academic-notice-tag">
+        <span class="academic-notice-dot"></span>
+        <span>Availability Notice</span>
+      </div>
+
+      <h3 class="academic-notice-title" id="academicNoticeTitle">Notice for Visitors</h3>
+
+      <div class="academic-notice-body">
+        <p class="academic-notice-desc" id="academicNoticeDesc">
+          This person is focused with academic studies and can't do any projects now
+        </p>
+      </div>
+
+      <div class="academic-notice-actions">
+        <button class="academic-notice-btn" id="academicNoticeAcknowledge">
+          <span>I Understand</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- JavaScript -->
   <script src="assets/js/main.js"></script>
