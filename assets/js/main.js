@@ -17,7 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initThumbnailLoops();
   initExploreWork();
   initSmmSection();
-  initAcademicNoticeModal();
 });
 
 /* ==========================================================================
@@ -678,55 +677,5 @@ function initSmmSection() {
       }
     });
   }
-}
-
-/* ==========================================================================
-   14. Academic Studies Warning Popout Modal
-   ========================================================================== */
-function initAcademicNoticeModal() {
-  const modal = document.getElementById('academicNoticeModal');
-  const closeBtn = document.getElementById('academicNoticeClose');
-  const ackBtn = document.getElementById('academicNoticeAcknowledge');
-
-  if (!modal) return;
-
-  let prevFocus = null;
-
-  function openNotice() {
-    prevFocus = document.activeElement;
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    if (ackBtn) {
-      ackBtn.focus();
-    }
-  }
-
-  function closeNotice() {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (prevFocus && typeof prevFocus.focus === 'function') {
-      prevFocus.focus();
-    }
-  }
-
-  // Smooth popout shortly after visitor arrives
-  setTimeout(openNotice, 400);
-
-  if (closeBtn) closeBtn.addEventListener('click', closeNotice);
-  if (ackBtn) ackBtn.addEventListener('click', closeNotice);
-
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) {
-      closeNotice();
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-      closeNotice();
-    }
-  });
 }
 
